@@ -1,17 +1,25 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        string ch = "";
-        for(int i = 0; i <s.length(); i++){
-            if(isalnum(s[i])){
-                ch += tolower(s[i]);
+        int left = 0;
+        int right = static_cast<int>(s.size())-1;
+        while(left<right){
+            if(!isalnum(s[left])){
+                left++;
+                continue;
             }
+            if(!isalnum(s[right])){
+                right--;
+                continue;
+            }
+            if(tolower(s[left]) != tolower(s[right])){
+                return false;
+            }
+            
+            left++;
+            right--;
+            
         }
-
-        string temp = ch ;
-        reverse(temp.begin(), temp.end());
-        return ch == temp ;
-
-        
+        return true;
     }
 };
